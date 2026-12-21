@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='1', PREFIX='lamp-storage-lab-', CACHE=PREFIX+VERSION;
+const VERSION='2', PREFIX='lamp-storage-lab-', CACHE=PREFIX+VERSION;
 const BASE=new URL('./',self.location.href), FILES=['./','index.html','style.css?v='+VERSION,'model.js?v='+VERSION,'app.js?v='+VERSION,'manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(FILES.map(path=>new Request(new URL(path,BASE),{cache:'reload'})));})()));
 self.addEventListener('message',e=>{if(e.data==='activate-approved-update')self.skipWaiting();});

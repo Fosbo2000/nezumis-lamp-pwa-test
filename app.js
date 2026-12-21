@@ -1,5 +1,5 @@
 'use strict';
-const V='1', L=globalThis.Lab, $=id=>document.getElementById(id), txt=(id,s)=>$(id).textContent=s;
+const V='2', L=globalThis.Lab, $=id=>document.getElementById(id), txt=(id,s)=>$(id).textContent=s;
 let registration, installPrompt, local, db, busy=false, armedReload=false;
 const safe=async f=>{try{return {value:await f()}}catch(e){return {error:String(e.message||e)}}};
 const validate=v=>{if(v!==null&&!L.valid(v))throw Error('Malformed diagnostic record');return v;};
